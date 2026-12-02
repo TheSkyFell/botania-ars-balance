@@ -36,9 +36,15 @@ abstract class MycelialSourcelinkMixin {
     private void botaniaars$waitForFood(CallbackInfo ci) {
         BlockEntity self = (BlockEntity) (Object) this;
         Level level = self.getLevel();
-        if (level == null || level.isClientSide) return;
-        if (BalanceConfig.mycelialSpeed() <= 0) return;
-        if (level.getGameTime() < self.getData(BotaniaArsBalance.MYCELIAL_NEXT_INTAKE)) ci.cancel();
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        if (BalanceConfig.mycelialSpeed() <= 0) {
+            return;
+        }
+        if (level.getGameTime() < self.getData(BotaniaArsBalance.MYCELIAL_NEXT_INTAKE)) {
+            ci.cancel();
+        }
     }
 
     @Inject(method = "getSourceValue", at = @At("HEAD"))
@@ -56,7 +62,8 @@ abstract class MycelialSourcelinkMixin {
         long wait = MycelialPace.waitTicks(paid, botaniaars$lastHunger, BalanceConfig.mycelialSpeed());
         if (level != null && wait > 0) {
             long saved = self.getData(BotaniaArsBalance.MYCELIAL_NEXT_INTAKE);
-            self.setData(BotaniaArsBalance.MYCELIAL_NEXT_INTAKE, VolcanicPace.nextIntake(saved, level.getGameTime(), wait));
+            self.setData(BotaniaArsBalance.MYCELIAL_NEXT_INTAKE, VolcanicPace.nextIntake(saved,
+                    level.getGameTime(), wait));
             self.setChanged();
         }
         return paid;

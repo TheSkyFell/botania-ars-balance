@@ -16,7 +16,9 @@ public final class AgricarnationGrowth {
 
     /** True while an Agricarnation is growing a plant and the config says that growth earns no Source. */
     public static boolean blocksSource() {
-        if (!ACTIVE.get()) return false;
+        if (!ACTIVE.get()) {
+            return false;
+        }
         try {
             return !BalanceConfig.AGRICARNATION_SOURCE.get();
         } catch (IllegalStateException e) { // config not loaded yet

@@ -26,9 +26,15 @@ abstract class VolcanicSourcelinkMixin {
     private void botaniaars$waitForFuel(CallbackInfo ci) {
         BlockEntity self = (BlockEntity) (Object) this;
         Level level = self.getLevel();
-        if (level == null || level.isClientSide) return;
-        if (BalanceConfig.volcanicSpeed() <= 0) return;
-        if (level.getGameTime() < self.getData(BotaniaArsBalance.NEXT_INTAKE)) ci.cancel();
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        if (BalanceConfig.volcanicSpeed() <= 0) {
+            return;
+        }
+        if (level.getGameTime() < self.getData(BotaniaArsBalance.NEXT_INTAKE)) {
+            ci.cancel();
+        }
     }
 
     @ModifyArg(method = "tick", index = 0, at = @At(value = "INVOKE",
