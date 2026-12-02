@@ -19,11 +19,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class AgronomicSourcelinkMixin {
     @Inject(method = "cropGrow", at = @At("HEAD"), cancellable = true)
     private static void botaniaars$skipCrop(CropGrowEvent.Post event, CallbackInfo ci) {
-        if (AgricarnationGrowth.blocksSource()) ci.cancel();
+        if (AgricarnationGrowth.blocksSource()) {
+            ci.cancel();
+        }
     }
 
     @Inject(method = "treeGrow", at = @At("HEAD"), cancellable = true)
     private static void botaniaars$skipTree(SuccessfulTreeGrowthEvent event, CallbackInfo ci) {
-        if (AgricarnationGrowth.blocksSource()) ci.cancel();
+        if (AgricarnationGrowth.blocksSource()) {
+            ci.cancel();
+        }
     }
 }

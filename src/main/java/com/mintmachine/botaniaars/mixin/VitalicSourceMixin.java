@@ -23,10 +23,14 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 abstract class VitalicSourceMixin {
     @ModifyVariable(method = "addSource(I)I", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private int botaniaars$paceVitalic(int source) {
-        if (!((Object) this instanceof VitalicSourcelinkTile)) return source;
+        if (!((Object) this instanceof VitalicSourcelinkTile)) {
+            return source;
+        }
         BlockEntity self = (BlockEntity) (Object) this;
         Level level = self.getLevel();
-        if (level == null || level.isClientSide) return source;
+        if (level == null || level.isClientSide) {
+            return source;
+        }
         VitalicPace.Payout p = VitalicPace.payout(source, self.getData(BotaniaArsBalance.VITALIC_NEXT_PAYOUT),
                 level.getGameTime(), BalanceConfig.vitalicSpeed());
         if (p.paid() > 0 && p.nextPayout() != self.getData(BotaniaArsBalance.VITALIC_NEXT_PAYOUT)) {

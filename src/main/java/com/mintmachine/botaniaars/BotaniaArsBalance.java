@@ -39,7 +39,8 @@ public final class BotaniaArsBalance {
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
 
     /** Game time at which a Mycelial Sourcelink may eat its next food; saved with the block. */
-    public static final Supplier<AttachmentType<Long>> MYCELIAL_NEXT_INTAKE = ATTACHMENTS.register("mycelial_next_intake",
+    public static final Supplier<AttachmentType<Long>> MYCELIAL_NEXT_INTAKE = ATTACHMENTS.register(
+            "mycelial_next_intake",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
 
     /** Game time from which a Vitalic Sourcelink's next payout counts; saved with the block. */

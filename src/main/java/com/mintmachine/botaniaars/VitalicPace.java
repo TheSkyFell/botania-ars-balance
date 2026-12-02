@@ -12,8 +12,12 @@ public final class VitalicPace {
     public record Payout(int paid, long nextPayout) {}
 
     public static Payout payout(int source, long nextPayout, long gameTime, double speed) {
-        if (source <= 0 || speed <= 0) return new Payout(source, nextPayout);
-        if (gameTime < nextPayout) return new Payout(0, nextPayout);
+        if (source <= 0 || speed <= 0) {
+            return new Payout(source, nextPayout);
+        }
+        if (gameTime < nextPayout) {
+            return new Payout(0, nextPayout);
+        }
         return new Payout(source, gameTime + VolcanicPace.waitTicks(source, speed));
     }
 }
